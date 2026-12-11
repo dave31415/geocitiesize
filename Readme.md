@@ -4,6 +4,8 @@ View any web page as if it were 1997: Comic Sans, a tiled starry background,
 a scrolling marquee, an "under construction" banner, a hit counter, a webring,
 sparkle cursor trails and an autoplaying "MIDI".
 
+![LinkedIn after geocitiesize: starry background, Comic Sans, marquee, under construction banner and flying objects](screenshot.png)
+
 A revival of the old Geocities-izer joke sites. Nothing is hosted: the effect
 is one script, [`inject.js`](inject.js), that runs in the browser.
 
