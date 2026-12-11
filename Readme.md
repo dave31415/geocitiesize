@@ -13,7 +13,7 @@ Opens the page in a separate, throwaway browser profile, so it never touches
 your real browser, cookies or logins. Needs Node 18 or later.
 
 ```sh
-git clone <this repo> && cd geo_cities
+git clone https://github.com/dave31415/geocitiesize.git && cd geocitiesize
 npm install
 
 node cli.js example.com                          # opens a window; close it to quit
@@ -35,7 +35,8 @@ version. Use the bookmarklet for those.
 ## Bookmarklet
 
 `index.html` is an install page: it turns `inject.js` into a bookmarklet you
-drag to your bookmarks bar. To publish it for free, push this repo to GitHub and
+drag to your bookmarks bar. It is live at
+<https://dave31415.github.io/geocitiesize/>. To publish your own copy for free, fork this repo and
 enable Pages for the repository root (Settings → Pages → Deploy from a branch → `/`).
 
 To try it locally:
