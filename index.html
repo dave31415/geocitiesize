@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>geocitiesize</title>
+<style>
+  body { max-width: 40rem; margin: 3rem auto; padding: 0 1rem; font: 17px/1.5 system-ui, sans-serif; color: #222; }
+  h1 { margin-bottom: 0.2rem; }
+  h2 { margin-top: 2.2rem; }
+  code, pre { background: #f2f2f2; border-radius: 4px; }
+  code { padding: 0.1em 0.3em; }
+  pre { padding: 0.8rem 1rem; overflow-x: auto; }
+  .bookmarklet { display: inline-block; padding: 0.6rem 1.2rem; border: 2px dashed #7a3cc2; border-radius: 6px; font-weight: bold; color: #7a3cc2; text-decoration: none; cursor: grab; }
+  button { font: inherit; padding: 0.5rem 1rem; cursor: pointer; }
+  .note { color: #666; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>geocitiesize</h1>
+<p>View any web page as if it were 1997.</p>
+
+<h2>Try it</h2>
+<p><button id="try" type="button">Geocitiesize this page</button></p>
+<p class="note">Click again, or use the Undo button in the corner, to put it back.</p>
+
+<h2>Bookmarklet</h2>
+<p>Drag this link to your bookmarks bar, then click it on any page:</p>
+<p><a id="bookmarklet" class="bookmarklet" href="#">Geocitiesize!</a></p>
+<p class="note" id="status">Loading the script&hellip;</p>
+<p class="note">It only changes the tab you click it on, and reloading the page undoes it. Sites with a strict content security policy may block it; the command-line version below works on those.</p>
+
+<h2>Command line</h2>
+<p>Opens the page in a separate, throwaway browser, so nothing touches your real one. Needs Node 18 or later.</p>
+<pre>npx geocitiesize example.com
+npx geocitiesize example.com --screenshot prank.png</pre>
+
+<script>
+  var code = null;
+  var link = document.getElementById('bookmarklet');
+  var statusEl = document.getElementById('status');
+
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    statusEl.textContent = 'Drag it to your bookmarks bar rather than clicking it here.';
+  });
+
+  document.getElementById('try').addEventListener('click', function () {
+    if (code) new Function(code)();
+  });
+
+  fetch('inject.js')
+    .then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      return res.text();
+    })
+    .then(function (text) {
+      code = text;
+      link.href = 'javascript:' + encodeURIComponent(text);
+      statusEl.textContent = 'Ready.';
+    })
+    .catch(function () {
+      statusEl.textContent = 'Could not load inject.js. This page needs to be served over http (for example GitHub Pages), not opened as a file.';
+    });
+</script>
+</body>
+</html>

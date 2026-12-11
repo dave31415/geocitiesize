@@ -1,0 +1,19 @@
+{
+  "name": "geocitiesize",
+  "version": "0.1.0",
+  "description": "View any web page as if it were 1997: Comic Sans, starry backgrounds, marquees and a hit counter.",
+  "license": "MIT",
+  "bin": {
+    "geocitiesize": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "inject.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}
